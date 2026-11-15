@@ -5,7 +5,7 @@ namespace Fractions
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Hello World this is the week 3 friction assignment! ");
+            Console.WriteLine("Hello World this is the week 3 fraction assignment! ");
             Fraction fraction1 = new Fraction();
             Fraction fraction2 = new Fraction();
             Fraction fraction3 = new Fraction();
