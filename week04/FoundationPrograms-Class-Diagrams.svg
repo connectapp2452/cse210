@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="2420" viewBox="0 0 1700 2420">
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #172033; }
+    .page-title { font-size: 34px; font-weight: 700; }
+    .section-title { font-size: 27px; font-weight: 700; }
+    .subtitle { font-size: 17px; fill: #475569; }
+    .class-title { font-size: 22px; font-weight: 700; }
+    .content { font-size: 16px; }
+    .relationship { font-size: 17px; }
+    .card { fill: #ffffff; stroke: #334155; stroke-width: 2; rx: 12; }
+    .card-title { fill: #e0ecff; }
+    .relation-box { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.5; rx: 12; }
+    .separator { stroke: #cbd5e1; stroke-width: 2; }
+  </style>
+
+  <rect width="1700" height="2420" fill="#f1f5f9"/>
+  <text x="60" y="58" class="page-title">CSE 210 — Week 4 Foundation Programs</text>
+  <text x="60" y="92" class="subtitle">Class diagrams for YouTube Videos and Online Ordering. “−” means private; “+” means public.</text>
+
+  <text x="60" y="155" class="section-title">1. YouTube Videos</text>
+
+  <g>
+    <rect x="60" y="185" width="760" height="330" class="card"/>
+    <path d="M72 185 H808 Q820 185 820 197 V237 H60 V197 Q60 185 72 185" class="card-title"/>
+    <text x="440" y="220" text-anchor="middle" class="class-title">Video</text>
+    <text x="90" y="275" class="content">
+      <tspan x="90" dy="0">Attributes</tspan>
+      <tspan x="90" dy="27">− _title: string</tspan>
+      <tspan x="90" dy="25">− _author: string</tspan>
+      <tspan x="90" dy="25">− _lengthInSeconds: int</tspan>
+      <tspan x="90" dy="25">− _comments: List&lt;Comment&gt;</tspan>
+      <tspan x="90" dy="34">Behaviors</tspan>
+      <tspan x="90" dy="27">+ AddComment(comment): void</tspan>
+      <tspan x="90" dy="25">+ GetCommentCount(): int</tspan>
+      <tspan x="90" dy="25">+ GetDisplayText(): string</tspan>
+    </text>
+  </g>
+
+  <g>
+    <rect x="880" y="185" width="760" height="330" class="card"/>
+    <path d="M892 185 H1628 Q1640 185 1640 197 V237 H880 V197 Q880 185 892 185" class="card-title"/>
+    <text x="1260" y="220" text-anchor="middle" class="class-title">Comment</text>
+    <text x="910" y="275" class="content">
+      <tspan x="910" dy="0">Attributes</tspan>
+      <tspan x="910" dy="27">− _commenterName: string</tspan>
+      <tspan x="910" dy="25">− _text: string</tspan>
+      <tspan x="910" dy="34">Behaviors</tspan>
+      <tspan x="910" dy="27">+ Comment(commenterName, text)</tspan>
+      <tspan x="910" dy="25">+ GetDisplayText(): string</tspan>
+    </text>
+  </g>
+
+  <rect x="60" y="545" width="1580" height="110" class="relation-box"/>
+  <text x="90" y="582" class="relationship">
+    <tspan x="90" dy="0">Relationship: One Video contains a list of zero or more Comments.</tspan>
+    <tspan x="90" dy="30">Program creates the sample videos and comments, then displays each Video.</tspan>
+  </text>
+
+  <line x1="60" y1="700" x2="1640" y2="700" class="separator"/>
+  <text x="60" y="760" class="section-title">2. Online Ordering</text>
+
+  <!-- Row 1 -->
+  <g>
+    <rect x="60" y="800" width="500" height="350" class="card"/>
+    <path d="M72 800 H548 Q560 800 560 812 V852 H60 V812 Q60 800 72 800" class="card-title"/>
+    <text x="310" y="835" text-anchor="middle" class="class-title">Product</text>
+    <text x="85" y="890" class="content">
+      <tspan x="85" dy="0">Attributes</tspan>
+      <tspan x="85" dy="25">− _name: string</tspan>
+      <tspan x="85" dy="23">− _productId: string</tspan>
+      <tspan x="85" dy="23">− _category: string</tspan>
+      <tspan x="85" dy="23">− _price: decimal</tspan>
+      <tspan x="85" dy="30">Behaviors</tspan>
+      <tspan x="85" dy="25">+ GetName / GetProductId</tspan>
+      <tspan x="85" dy="23">+ GetCategory / GetPrice</tspan>
+      <tspan x="85" dy="23">+ GetCatalogDescription</tspan>
+    </text>
+  </g>
+
+  <g>
+    <rect x="600" y="800" width="500" height="350" class="card"/>
+    <path d="M612 800 H1088 Q1100 800 1100 812 V852 H600 V812 Q600 800 612 800" class="card-title"/>
+    <text x="850" y="835" text-anchor="middle" class="class-title">CartItem</text>
+    <text x="625" y="890" class="content">
+      <tspan x="625" dy="0">Attributes</tspan>
+      <tspan x="625" dy="25">− _product: Product</tspan>
+      <tspan x="625" dy="23">− _quantity: int</tspan>
+      <tspan x="625" dy="30">Behaviors</tspan>
+      <tspan x="625" dy="25">+ GetProduct / GetQuantity</tspan>
+      <tspan x="625" dy="23">+ SetQuantity(quantity)</tspan>
+      <tspan x="625" dy="23">+ GetSubtotal(): decimal</tspan>
+      <tspan x="625" dy="23">+ GetPackingLabel(): string</tspan>
+    </text>
+  </g>
+
+  <g>
+    <rect x="1140" y="800" width="500" height="350" class="card"/>
+    <path d="M1152 800 H1628 Q1640 800 1640 812 V852 H1140 V812 Q1140 800 1152 800" class="card-title"/>
+    <text x="1390" y="835" text-anchor="middle" class="class-title">ShoppingCart</text>
+    <text x="1165" y="890" class="content">
+      <tspan x="1165" dy="0">Attribute</tspan>
+      <tspan x="1165" dy="25">− _items: List&lt;CartItem&gt;</tspan>
+      <tspan x="1165" dy="30">Behaviors</tspan>
+      <tspan x="1165" dy="25">+ AddProduct(product, quantity)</tspan>
+      <tspan x="1165" dy="23">+ UpdateQuantity / RemoveItem</tspan>
+      <tspan x="1165" dy="23">+ GetItems / GetProductQuantity</tspan>
+      <tspan x="1165" dy="23">+ GetSubtotal(): decimal</tspan>
+    </text>
+  </g>
+
+  <!-- Row 2 -->
+  <g>
+    <rect x="60" y="1190" width="500" height="350" class="card"/>
+    <path d="M72 1190 H548 Q560 1190 560 1202 V1242 H60 V1202 Q60 1190 72 1190" class="card-title"/>
+    <text x="310" y="1225" text-anchor="middle" class="class-title">Customer</text>
+    <text x="85" y="1280" class="content">
+      <tspan x="85" dy="0">Attributes</tspan>
+      <tspan x="85" dy="25">− _name: string</tspan>
+      <tspan x="85" dy="23">− _address: Address</tspan>
+      <tspan x="85" dy="30">Behaviors</tspan>
+      <tspan x="85" dy="25">+ IsInUSA(): bool</tspan>
+      <tspan x="85" dy="23">+ GetShippingLabel(): string</tspan>
+    </text>
+  </g>
+
+  <g>
+    <rect x="600" y="1190" width="500" height="350" class="card"/>
+    <path d="M612 1190 H1088 Q1100 1190 1100 1202 V1242 H600 V1202 Q600 1190 612 1190" class="card-title"/>
+    <text x="850" y="1225" text-anchor="middle" class="class-title">Address</text>
+    <text x="625" y="1280" class="content">
+      <tspan x="625" dy="0">Attributes</tspan>
+      <tspan x="625" dy="25">− _street: string</tspan>
+      <tspan x="625" dy="23">− _city: string</tspan>
+      <tspan x="625" dy="23">− _stateOrProvince: string</tspan>
+      <tspan x="625" dy="23">− _postalCode: string</tspan>
+      <tspan x="625" dy="23">− _country: string</tspan>
+      <tspan x="625" dy="30">+ IsInUSA(): bool</tspan>
+      <tspan x="625" dy="23">+ GetFullAddress(): string</tspan>
+    </text>
+  </g>
+
+  <g>
+    <rect x="1140" y="1190" width="500" height="350" class="card"/>
+    <path d="M1152 1190 H1628 Q1640 1190 1640 1202 V1242 H1140 V1202 Q1140 1190 1152 1190" class="card-title"/>
+    <text x="1390" y="1225" text-anchor="middle" class="class-title">Order</text>
+    <text x="1165" y="1280" class="content">
+      <tspan x="1165" dy="0">Attributes</tspan>
+      <tspan x="1165" dy="25">− _customer: Customer</tspan>
+      <tspan x="1165" dy="23">− _items: List&lt;CartItem&gt;</tspan>
+      <tspan x="1165" dy="30">Behaviors</tspan>
+      <tspan x="1165" dy="25">+ GetProductSubtotal / GetShippingCost</tspan>
+      <tspan x="1165" dy="23">+ GetTotalCost(): decimal</tspan>
+      <tspan x="1165" dy="23">+ GetPackingLabel / GetShippingLabel</tspan>
+      <tspan x="1165" dy="23">+ GetReceipt(): string</tspan>
+    </text>
+  </g>
+
+  <!-- Row 3 -->
+  <g>
+    <rect x="60" y="1580" width="500" height="350" class="card"/>
+    <path d="M72 1580 H548 Q560 1580 560 1592 V1632 H60 V1592 Q60 1580 72 1580" class="card-title"/>
+    <text x="310" y="1615" text-anchor="middle" class="class-title">OrderHistory</text>
+    <text x="85" y="1670" class="content">
+      <tspan x="85" dy="0">Attribute</tspan>
+      <tspan x="85" dy="25">− _filePath: string</tspan>
+      <tspan x="85" dy="30">Behaviors</tspan>
+      <tspan x="85" dy="25">+ GetFilePath(): string</tspan>
+      <tspan x="85" dy="23">+ SaveOrder(order): void</tspan>
+      <tspan x="85" dy="23">+ LoadOrders(): List&lt;OrderHistoryEntry&gt;</tspan>
+      <tspan x="85" dy="30">Saves timestamped receipts in a text file.</tspan>
+    </text>
+  </g>
+
+  <g>
+    <rect x="600" y="1580" width="500" height="350" class="card"/>
+    <path d="M612 1580 H1088 Q1100 1580 1100 1592 V1632 H600 V1592 Q600 1580 612 1580" class="card-title"/>
+    <text x="850" y="1615" text-anchor="middle" class="class-title">OrderHistoryEntry</text>
+    <text x="625" y="1670" class="content">
+      <tspan x="625" dy="0">Attributes</tspan>
+      <tspan x="625" dy="25">− _placedAt: DateTimeOffset</tspan>
+      <tspan x="625" dy="23">− _orderDetails: string</tspan>
+      <tspan x="625" dy="30">Behaviors</tspan>
+      <tspan x="625" dy="25">+ GetPlacedAt(): DateTimeOffset</tspan>
+      <tspan x="625" dy="23">+ GetOrderDetails(): string</tspan>
+    </text>
+  </g>
+
+  <g>
+    <rect x="1140" y="1580" width="500" height="350" class="card"/>
+    <path d="M1152 1580 H1628 Q1640 1580 1640 1592 V1632 H1140 V1592 Q1140 1580 1152 1580" class="card-title"/>
+    <text x="1390" y="1615" text-anchor="middle" class="class-title">Program</text>
+    <text x="1165" y="1670" class="content">
+      <tspan x="1165" dy="0">Coordinates the console menus.</tspan>
+      <tspan x="1165" dy="30">Creates the product catalog.</tspan>
+      <tspan x="1165" dy="25">Lets the customer browse, search,</tspan>
+      <tspan x="1165" dy="23">edit the cart, and check out.</tspan>
+      <tspan x="1165" dy="30">Uses OrderHistory to reopen receipts.</tspan>
+    </text>
+  </g>
+
+  <rect x="60" y="1970" width="1580" height="390" class="relation-box"/>
+  <text x="90" y="2018" class="class-title">Relationships and workflow</text>
+  <text x="95" y="2065" class="relationship">
+    <tspan x="95" dy="0">• ShoppingCart contains zero or more CartItems; each CartItem refers to one Product and stores the selected quantity.</tspan>
+    <tspan x="95" dy="35">• Customer has one Address.</tspan>
+    <tspan x="95" dy="35">• Order uses one Customer and a list of CartItems to calculate shipping, totals, labels, and the receipt.</tspan>
+    <tspan x="95" dy="35">• OrderHistory saves completed orders and loads zero or more OrderHistoryEntries.</tspan>
+    <tspan x="95" dy="35">• Program coordinates the menus and uses the classes above to complete shopping and checkout.</tspan>
+  </text>
+</svg>

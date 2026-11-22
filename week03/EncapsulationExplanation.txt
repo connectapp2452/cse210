@@ -1,0 +1,43 @@
+W03 Assignment: Explain Encapsulation
+Student: Augustine Okechukwu Nwaigwe
+
+What is encapsulation?
+
+Encapsulation means keeping the data and the actions that work with that data together inside a class, while controlling how other parts of the program can use them. Think of a kitchen appliance with buttons. You can press a button to use it, but you do not need to reach inside and handle its wires or motor. The appliance protects its inner parts and gives you a simple, safe way to use it.
+
+In a program, a class can protect its information by making fields private. Other code cannot change those fields directly. Instead, the class provides public methods that decide what changes are allowed. This is like asking the appliance to do a job through its buttons instead of touching its internal parts.
+
+Why is encapsulation useful?
+
+Encapsulation helps prevent accidental or invalid changes. It also makes a program easier to understand and maintain. If the way information is stored changes later, other parts of the program can continue using the same public methods without needing to know about the internal change.
+
+Example:
+
+public class Word
+{
+    private string _text;
+    private bool _isHidden;
+
+    public Word(string text)
+    {
+        _text = text;
+        _isHidden = false;
+    }
+
+    public void Hide()
+    {
+        _isHidden = true;
+    }
+
+    public string GetDisplayText()
+    {
+        if (_isHidden)
+        {
+            return new string('_', _text.Length);
+        }
+
+        return _text;
+    }
+}
+
+In this example, _text and _isHidden are private, so another class cannot directly change them. The public Hide method provides a controlled way to hide the word, and GetDisplayText provides a safe way to see what should be shown. The Word class keeps the word's information and the behaviors related to that information together. In a scripture memorizer, Scripture can ask a Word to hide itself and ask it for display text without needing to manage the Word's internal details. That is encapsulation: protect the inside and provide clear ways to use it.
