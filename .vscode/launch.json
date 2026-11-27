@@ -225,5 +225,18 @@
             "stopAtEntry": false
         },
 
+        {
+            "name": "Practice: Inheritance",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build-InheritancePractice",
+            "program": "${workspaceFolder}/InheritancePractice/bin/Debug/net10.0/InheritancePractice.dll",
+            "args": [],
+            "cwd": "${workspaceFolder}/InheritancePractice",
+            "console": "integratedTerminal",
+            "internalConsoleOptions": "neverOpen",
+            "stopAtEntry": false
+        }
+
     ]
 }

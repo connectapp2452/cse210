@@ -224,5 +224,18 @@
             "problemMatcher": "$msCompile"
         },
 
+        {
+            "label": "build-InheritancePractice",
+            "command": "dotnet",
+            "type": "process",
+            "args": [
+                "build",
+                "${workspaceFolder}/InheritancePractice/InheritancePractice.csproj",
+                "/property:GenerateFullPaths=true",
+                "/consoleloggerparameters:NoSummary"
+            ],
+            "problemMatcher": "$msCompile"
+        }
+
     ]
 }
