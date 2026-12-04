@@ -1,0 +1,3 @@
+12
+SimpleGoal:cart:an shopping cart foor food deelivery:50:False
+EternalGoal:init:until the day theres problem:12

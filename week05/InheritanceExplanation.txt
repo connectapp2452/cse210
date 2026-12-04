@@ -1,0 +1,55 @@
+W05 Assignment: Explain Inheritance
+Student: Augustine Okechukwu Nwaigwe
+
+What is inheritance?
+
+Inheritance is a way for one class to reuse data and behavior from another class. The class being inherited from is called the base class. The class that inherits is called a derived class. A derived class can use accessible members from the base class and add its own information or behaviors. Inheritance is useful when several kinds of objects share some important features but also have differences.
+
+Why is inheritance useful?
+
+Inheritance helps reduce repeated code. If two classes both need to store a student's name and an assignment topic, we can put those shared details and their summary behavior in one Assignment base class. MathAssignment and WritingAssignment can inherit from Assignment instead of each defining the same student name, topic, and summary code again. If we later improve the shared summary behavior, we can update it in one place. The derived classes still have their own responsibilities: a math assignment has a textbook section and problem list, while a writing assignment has a paper title.
+
+Inheritance should represent a sensible relationship. A MathAssignment is a kind of Assignment, and a WritingAssignment is a kind of Assignment. The base class can keep its fields private to protect its data. A derived class can use a public or protected method, such as GetStudentName(), when it needs information that is stored privately in the base class.
+
+C# example:
+
+public class Assignment
+{
+    private string _studentName;
+    private string _topic;
+
+    public Assignment(string studentName, string topic)
+    {
+        _studentName = studentName;
+        _topic = topic;
+    }
+
+    public string GetSummary()
+    {
+        return $"{_studentName} - {_topic}";
+    }
+
+    public string GetStudentName()
+    {
+        return _studentName;
+    }
+}
+
+public class MathAssignment : Assignment
+{
+    private string _textbookSection;
+    private string _problems;
+
+    public MathAssignment(
+        string studentName,
+        string topic,
+        string textbookSection,
+        string problems)
+        : base(studentName, topic)
+    {
+        _textbookSection = textbookSection;
+        _problems = problems;
+    }
+}
+
+In this example, the colon in "MathAssignment : Assignment" means MathAssignment inherits from Assignment. The "base(studentName, topic)" call runs the base class constructor so the shared student name and topic are initialized. MathAssignment adds only the math-specific section and problem information. It can also use the inherited GetSummary() method. This keeps the classes organized: shared assignment information belongs to Assignment, and math-specific information belongs to MathAssignment.

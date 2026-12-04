@@ -1,0 +1,28 @@
+W06 Assignment: Explain Polymorphism
+Student: Augustine Okechukwu Nwaigwe
+
+What is polymorphism?
+
+Polymorphism means “many forms.” In programming, it means we can give different objects the same instruction, and each object can respond in its own way.
+
+Think about asking three people, “How much space does your shape cover?” A square, a rectangle, and a circle all answer the same question, but each one uses a different calculation. The square multiplies its side by itself. The rectangle multiplies its length by its width. The circle uses pi times its radius times its radius.
+
+In my Shapes program, these objects all belong to the Shape family. Each shape has a color and a GetArea method. The method is declared in the base Shape class, and each specific shape overrides it with the correct calculation. The program can put all the shapes in one List<Shape> and ask each one for its area in the same way. C# runs the correct version based on the actual object.
+
+Why is polymorphism useful?
+
+Polymorphism helps avoid writing separate display and calculation code for every shape. It also makes a program easier to extend. If I later add a Triangle class, I can give it its own GetArea calculation and put it in the same list. The code that goes through the list can stay the same. This is useful whenever different kinds of things share an action but need to perform that action differently.
+
+C# example:
+
+List<Shape> shapes = new List<Shape>();
+shapes.Add(new Square("Red", 5));
+shapes.Add(new Rectangle("Blue", 6, 4));
+shapes.Add(new Circle("Green", 3));
+
+foreach (Shape shape in shapes)
+{
+    Console.WriteLine($"{shape.GetColor()} area: {shape.GetArea()}");
+}
+
+The call to GetArea is the same in every loop. A square uses side times side, a rectangle uses length times width, and a circle uses pi times radius squared. That is polymorphism: one shared instruction, many object-specific responses.
