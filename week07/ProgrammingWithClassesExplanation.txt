@@ -24,7 +24,7 @@ Abstraction identifies a simple contract: every activity must provide summary, d
 
 Together, these principles make the program ready to change. For example, if I add a Cycling activity, I do not need to rewrite the foreach loop or the GetSummary() method. I create a new Activity-derived class, implement its three measurement methods, and add it to the list. The same Activity interface and base summary still work. If I change how a private field is stored, public methods can preserve the behavior used by the rest of the program. This is a change-friendly design because shared behavior remains in one place while special behavior stays with the specific activity.
 
-C# example:
+ example:
 
 List<Activity> activities = new List<Activity>
 {
