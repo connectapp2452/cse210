@@ -1,0 +1,54 @@
+PERSONAL GROWTH QUEST — WEEKS 1-6 PRACTICE
+
+This folder is your practice copy. The course projects under week01 through week06 are not changed by your practice work.
+
+The goal is to build a small challenge tracker while reviewing the skills from class. Do not try to finish every stage in one sitting. Run the program after each small change and ask for help with one question at a time.
+
+STAGE 1 — SIMPLE INPUT AND OUTPUT (WEEK 1)
+1. In Program.cs, ask the player for a name.
+2. Read the answer and display a welcome message that includes it.
+3. Try numbers and text as different kinds of information.
+
+STAGE 2 — CHOICES, CONDITIONS, LOOPS, AND METHODS (WEEK 1)
+1. Add a repeating menu in ChallengeTracker.Start().
+2. Use a decision to respond to the selected menu option.
+3. Keep showing the menu until the player chooses to quit.
+4. Move separate jobs into separate methods.
+5. Handle an invalid menu choice without crashing.
+
+STAGE 3 — CLASSES, OBJECTS, AND ENCAPSULATION (WEEKS 1-3)
+1. In PlayerProfile, decide what information a player needs.
+2. Store that information privately and give other classes controlled methods to use it.
+3. Finish the constructor, GetSummary(), and AddPoints().
+4. Create a player object and test it from Program.
+5. In Challenge, store the information every challenge shares.
+
+STAGE 4 — LISTS AND COMPOSITION (WEEKS 2-4)
+1. Give ChallengeTracker a list that can contain many Challenge objects.
+2. Add several different challenge objects to the list.
+3. Make ListChallenges() use a loop to display them.
+4. Keep each challenge's own details inside its object.
+
+STAGE 5 — INHERITANCE (WEEK 5)
+1. Make OneTimeChallenge, RepeatableChallenge, and MilestoneChallenge inherit from Challenge.
+2. Keep shared challenge data in Challenge; add only special data to each child.
+3. Call the base constructor so shared information is initialized.
+4. Decide which behaviors should be abstract and which can have a shared default.
+
+STAGE 6 — POLYMORPHISM (WEEK 6)
+1. Give each child class its own RecordProgress(), IsComplete(), and GetSaveData().
+2. Store the different child objects in the same List<Challenge>.
+3. In RecordChallenge(), call RecordProgress() using a Challenge variable.
+4. Notice that the same call runs different behavior depending on the actual child object.
+
+STAGE 7 — TEXT FILES AND A COMPLETE MINI-PROJECT
+1. Save the score and every challenge to a text file.
+2. Load them into a new tracker and restore the correct child types.
+3. Test one-time completion, repeated points, and milestone bonus points.
+4. Save, quit, reopen, and check that the progress remains.
+5. Add one feature of your own only after the core version works.
+
+Run the starter with:
+dotnet run --project .\Week1To6Practice\Week1To6Practice.csproj
+
+The starter files intentionally contain TODO comments and placeholder behavior. A build passing means the starter structure compiles; it does not mean the practice project is finished.

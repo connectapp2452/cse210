@@ -236,6 +236,19 @@
             "console": "integratedTerminal",
             "internalConsoleOptions": "neverOpen",
             "stopAtEntry": false
+        },
+
+        {
+            "name": "Practice: Weeks 1-6",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build-Week1To6Practice",
+            "program": "${workspaceFolder}/Week1To6Practice/bin/Debug/net10.0/Week1To6Practice.dll",
+            "args": [],
+            "cwd": "${workspaceFolder}/Week1To6Practice",
+            "console": "integratedTerminal",
+            "internalConsoleOptions": "neverOpen",
+            "stopAtEntry": false
         }
 
     ]

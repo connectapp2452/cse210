@@ -1,0 +1,41 @@
+W07 Assignment: Explain Programming with Classes
+Student: Augustine Okechukwu Nwaigwe
+Student ID: 30066802
+
+Abstraction
+
+Abstraction means hiding complicated details and presenting a simple public view of an object or action. In the Exercise Tracking program, a caller can add a Running, StationaryBicycling, Swimming, or Cycling object to a List<Activity>. It can call GetSummary() on every object without needing to know how each type calculates its distance, speed, or pace. The List loop provides the simple instruction, while the derived classes contain the different calculations.
+
+Encapsulation
+
+Encapsulation means keeping related data and behavior together in a class and protecting internal member variables from uncontrolled direct access. In Activity, the date and length are private readonly fields. They are supplied once by the constructor and read through GetDate() and GetLengthInMinutes(). Running protects its distance, Swimming protects its laps, and the other activities protect their unique values. Other classes can use the activities through public methods instead of reaching inside and changing private data.
+
+Inheritance
+
+Inheritance means a derived class reuses attributes and behaviors from a base class. Running, Swimming, StationaryBicycling, and Cycling are all kinds of Activity. They inherit the date, duration, GetDate(), GetLengthInMinutes(), and GetSummary() from the Activity base class. They do not need to copy those common features into each file.
+
+Polymorphism
+
+Polymorphism means that one method call can execute a different implementation based on the actual object. In the Exercise Tracking program, GetDistance(), GetSpeed(), and GetPace() are abstract in Activity and overridden in each derived class. The Running class gets pace from its distance and minutes, Swimming converts laps and time, and StationaryBicycling calculates distance from speed and time. A single foreach loop can store all of these objects in List<Activity> and call GetSummary(), even though the specific calculations are different.
+
+How the principles make change possible
+
+Abstraction identifies a simple contract: every activity must provide summary, distance, speed, and pace behavior. Encapsulation keeps each measurement and each calculation in the class that owns it, which reduces accidental changes. Inheritance prevents shared date and duration code from being repeated. Polymorphism makes the same GetSummary() method use the correct derived calculation at runtime.
+
+Together, these principles make the program ready to change. For example, if I add a Cycling activity, I do not need to rewrite the foreach loop or the GetSummary() method. I create a new Activity-derived class, implement its three measurement methods, and add it to the list. The same Activity interface and base summary still work. If I change how a private field is stored, public methods can preserve the behavior used by the rest of the program. This is a change-friendly design because shared behavior remains in one place while special behavior stays with the specific activity.
+
+C# example:
+
+List<Activity> activities = new List<Activity>
+{
+    new Running("03 Nov 2022", 30, 3.0),
+    new Swimming("07 Nov 2022", 30, 20),
+    new Cycling("09 Nov 2022", 75, 18.0)
+};
+
+foreach (Activity activity in activities)
+{
+    Console.WriteLine(activity.GetSummary());
+}
+
+This example uses abstraction, because the loop sees only Activity objects. It uses encapsulation, because each activity controls its unique measurements. It uses inheritance, because each object is an Activity-derived class. It uses polymorphism, because GetSummary() calls the correct GetDistance(), GetSpeed(), and GetPace() implementations for the actual object.
